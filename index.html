@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>HANDVERSE</title>
+<link rel="stylesheet" href="styles/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<video id="video" playsinline muted></video>
+<div id="stage"></div>
+<canvas id="overlay"></canvas>
+
+<header class="top glass">
+  <div class="brand">HANDVERSE</div>
+  <div class="status"><span id="statusDot"></span><span id="statusText">Desligado</span></div>
+</header>
+
+<aside class="panel glass">
+  <div class="stat"><span>Mãos detectadas</span><strong id="handCount">0</strong></div>
+  <h3>Gestos</h3>
+  <ul id="gestures" class="gestures"></ul>
+  <h3>Mãos</h3>
+  <div id="handInfo" class="hands"><p class="muted">Nenhuma mão detectada</p></div>
+</aside>
+
+<nav class="controls glass">
+  <button id="btnCamera" class="btn primary">Ativar câmera</button>
+  <button id="btnTracking" class="btn" disabled>Rastreamento</button>
+  <button id="btnSphere" class="btn active">Esfera ligada</button>
+  <button id="btnLaser" class="btn active">Laser ligado</button>
+  <button id="btnFullscreen" class="btn">Tela cheia</button>
+</nav>
+
+<footer class="credits">Créditos: Claude (Anthropic) · MediaPipe Hand Landmarker · Three.js</footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
